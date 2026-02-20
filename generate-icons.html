@@ -2,7 +2,7 @@
 <html>
 <head><title>Icon Generator</title></head>
 <body style="background:#1a1a2e;color:#fff;font-family:sans-serif;padding:20px;">
-<h2>Budget Buddy Icons</h2>
+<h2>PennyPause Icons</h2>
 <p>Right-click each icon and "Save Image As..." to the icons/ folder, OR they are auto-generated below.</p>
 <div id="icons"></div>
 <script>
@@ -36,28 +36,43 @@ sizes.forEach(size => {
   ctx.quadraticCurveTo(0, 0, r, 0);
   ctx.fill();
 
-  // Dollar sign circle
-  const cx = size/2, cy = size*0.42;
-  const circR = size * 0.22;
+  // Coin circle
+  const cx = size/2, cy = size*0.41;
+  const circR = size * 0.23;
   ctx.beginPath();
   ctx.arc(cx, cy, circR, 0, Math.PI*2);
-  ctx.fillStyle = '#4ECDC4';
+  ctx.fillStyle = '#FFE66D';
   ctx.fill();
 
-  // $ sign
+  // Dotted inner ring
+  ctx.beginPath();
+  ctx.arc(cx, cy, circR*0.83, 0, Math.PI*2);
+  ctx.strokeStyle = '#E8B800';
+  ctx.lineWidth = size*0.008;
+  ctx.setLineDash([size*0.015, size*0.012]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  // Pause bars
+  const barW = size*0.045, barH = size*0.15, barR = size*0.012;
+  const barY = cy - barH/2;
   ctx.fillStyle = '#1a1a2e';
-  ctx.font = `bold ${size*0.28}px sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('$', cx, cy+1);
+  ctx.beginPath();
+  ctx.roundRect(cx - barW - size*0.02, barY, barW, barH, barR);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.roundRect(cx + size*0.02, barY, barW, barH, barR);
+  ctx.fill();
 
   // Text
   ctx.fillStyle = '#fff';
-  ctx.font = `bold ${size*0.09}px sans-serif`;
-  ctx.fillText('BUDGET', cx, size*0.72);
-  ctx.font = `${size*0.07}px sans-serif`;
-  ctx.fillStyle = '#FFE66D';
-  ctx.fillText('BUDDY', cx, size*0.82);
+  ctx.font = `bold ${size*0.095}px sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('PENNY', cx, size*0.74);
+  ctx.font = `bold ${size*0.08}px sans-serif`;
+  ctx.fillStyle = '#4ECDC4';
+  ctx.fillText('PAUSE', cx, size*0.84);
 
   const div = document.createElement('div');
   div.style.display = 'inline-block';
